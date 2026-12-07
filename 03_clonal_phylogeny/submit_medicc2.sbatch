@@ -3,8 +3,8 @@
 #SBATCH -t 0-3
 #SBATCH -a 4,7,9,17
 #SBATCH -J medicc2
-#SBATCH -o /mnt/iusers01/fatpou01/bmh01/msc-bioinf-2025-2026/t24935nb/infercnv_analyses/logs/medicc2_run_%A_%a.out
-#SBATCH -e /mnt/iusers01/fatpou01/bmh01/msc-bioinf-2025-2026/t24935nb/infercnv_analyses/logs/medicc2_run_%A_%a.err
+#SBATCH -o logs/submit_medicc2_%A_%a.out
+#SBATCH -e logs/submit_medicc2_%A_%a.err
 
 set -euxo pipefail
 
@@ -13,8 +13,8 @@ module load apps/binapps/anaconda3/2022.10
 source "$(conda info --base)/etc/profile.d/conda.sh"
 conda activate MEDICC2
 
-PROJECT_DIR="$HOME/infercnv_analyses"
-MANIFEST="$PROJECT_DIR/manifests/infercnv_manifest.tsv"
+PROJECT_DIR="${SLURM_SUBMIT_DIR}"
+MANIFEST="$PROJECT_DIR/config/infercnv_manifest.tsv"
 
 # Get sample from manifest
 LINE=$(tail -n +2 "$MANIFEST" | sed -n "${SLURM_ARRAY_TASK_ID}p")
@@ -59,3 +59,6 @@ medicc2 "$INPUT_FILE" "$OUTPUT_DIR" \
   --plot both
 
 echo "MEDICC2 run complete for $SAMPLE_ID"
+
+
+

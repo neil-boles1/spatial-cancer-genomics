@@ -4,14 +4,14 @@
 #SBATCH -t 2-0
 #SBATCH -a 5,8,9,10,14
 #SBATCH -J infercnv_prepare
-#SBATCH -o "output_directory (.out)"
-#SBATCH -e "log_directory (.err)"
+#SBATCH -o logs/submit_infercnv_preparation_%A_%a.out
+#SBATCH -e logs/submit_infercnv_preparation_%A_%a.err
 
 module purge
 module load apps/gcc/R/4.5.0
 
-PROJECT_DIR="$HOME/infercnv_analyses"
-MANIFEST="$PROJECT_DIR/manifests/infercnv_manifest.tsv"
+PROJECT_DIR="${SLURM_SUBMIT_DIR}"
+MANIFEST="$PROJECT_DIR/config/infercnv_manifest.tsv"
 SCRIPT="$PROJECT_DIR/01_data_preparation/prepare_infercnv_object.R"
 
 LINE=$(tail -n +2 "$MANIFEST" | sed -n "${SLURM_ARRAY_TASK_ID}p")
@@ -37,4 +37,7 @@ Rscript "$SCRIPT" \
   --normal-markup "$PROJECT_DIR/refs/Normal_Markup.csv" \
   --gene-order "$PROJECT_DIR/refs/gene_order_file.txt" \
   --outdir-root "$PROJECT_DIR/results"
+
+
+
 

@@ -4,16 +4,16 @@
 #SBATCH -a 18
 #SBATCH -t 0-2
 #SBATCH -J CARD
-#SBATCH -o "output_directory (.out)"
-#SBATCH -e "log_directory (.err)"
+#SBATCH -o logs/submit_card_%A_%a.out
+#SBATCH -e logs/submit_card_%A_%a.err
 
 set -euo pipefail
 
 module purge
 module load apps/gcc/R/4.5.0
 
-PROJECT_DIR="$HOME/infercnv_analyses"
-MANIFEST="$PROJECT_DIR/manifests/infercnv_manifest.tsv"
+PROJECT_DIR="${SLURM_SUBMIT_DIR}"
+MANIFEST="$PROJECT_DIR/config/infercnv_manifest.tsv"
 REF_RDS="$PROJECT_DIR/refs/prostate_portal_300921.RDS"
 
 # Get sample info from manifest
@@ -65,4 +65,7 @@ Rscript "$PROJECT_DIR/04_spatial_deconvolution/run_card_deconvolution.R" \
   "$OUTDIR"
 
 echo "CARD complete for $SAMPLE_ID"
+
+
+
 

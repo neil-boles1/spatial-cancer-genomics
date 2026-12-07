@@ -3,14 +3,14 @@
 #SBATCH -t 0-2
 #SBATCH -a 8
 #SBATCH -J medicc2_prepare
-#SBATCH -o "output_directory (.out)"
-#SBATCH -e "log_directory (.err)"
+#SBATCH -o logs/submit_medicc2_preparation_%A_%a.out
+#SBATCH -e logs/submit_medicc2_preparation_%A_%a.err
 
 module purge
 module load apps/gcc/R/4.5.0
 
-PROJECT_DIR="$HOME/infercnv_analyses"
-MANIFEST="$PROJECT_DIR/manifests/infercnv_manifest.tsv"
+PROJECT_DIR="${SLURM_SUBMIT_DIR}"
+MANIFEST="$PROJECT_DIR/config/infercnv_manifest.tsv"
 
 # Get sample from manifest
 LINE=$(tail -n +2 "$MANIFEST" | sed -n "${SLURM_ARRAY_TASK_ID}p")
@@ -43,4 +43,7 @@ Rscript "$PROJECT_DIR/03_clonal_phylogeny/prepare_medicc2_input.R" \
   --outdir "$OUTDIR"
 
 echo "MEDICC2 prep complete for $SAMPLE_ID"
+
+
+
 

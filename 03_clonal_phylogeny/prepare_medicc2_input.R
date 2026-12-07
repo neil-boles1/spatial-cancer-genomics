@@ -154,8 +154,8 @@ print(table(manual_clusters$Node, useNA = "ifany"))
 cat("\n")
 
 ####################################
-## code to remove clones having fewer than threshold spots
-## you set this to < 0 for testing, so this should keep all clones
+# Exclude clones containing fewer than five spatial spots
+
 manual_clusters <- manual_clusters[
   !(manual_clusters$Node %in% names(table(manual_clusters$Node)[table(manual_clusters$Node) < 5])),
 ]

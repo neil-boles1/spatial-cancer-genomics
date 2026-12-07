@@ -1,0 +1,47 @@
+# Research data and reference files
+data/
+refs/
+results/
+logs/
+
+# Local sample manifest
+config/infercnv_manifest.tsv
+
+# R session files
+.Rhistory
+.RData
+.Ruserdata
+.Rproj.user/
+
+# Large bioinformatics files
+*.rds
+*.RDS
+*.h5
+*.h5ad
+*.hdf5
+*.bam
+*.bai
+*.fastq
+*.fastq.gz
+*.infercnv_obj
+
+# HPC output files
+*.out
+*.err
+*.log
+
+# Environment files
+renv/library/
+renv/staging/
+.venv/
+__pycache__/
+
+# Temporary files
+*.tmp
+*.bak
+*~
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini

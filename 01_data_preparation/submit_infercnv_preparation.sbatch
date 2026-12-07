@@ -12,7 +12,7 @@ module load apps/gcc/R/4.5.0
 
 PROJECT_DIR="$HOME/infercnv_analyses"
 MANIFEST="$PROJECT_DIR/manifests/infercnv_manifest.tsv"
-SCRIPT="$PROJECT_DIR/scripts/run_infercnv_one_sample.R"
+SCRIPT="$PROJECT_DIR/01_data_preparation/prepare_infercnv_object.R"
 
 LINE=$(tail -n +2 "$MANIFEST" | sed -n "${SLURM_ARRAY_TASK_ID}p")
 
@@ -37,3 +37,4 @@ Rscript "$SCRIPT" \
   --normal-markup "$PROJECT_DIR/refs/Normal_Markup.csv" \
   --gene-order "$PROJECT_DIR/refs/gene_order_file.txt" \
   --outdir-root "$PROJECT_DIR/results"
+

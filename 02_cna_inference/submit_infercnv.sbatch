@@ -19,6 +19,7 @@ SAMPLE_ID=$(echo "$LINE" | cut -f1 | tr -d '\r')
 echo "Task ID: $SLURM_ARRAY_TASK_ID"
 echo "Sample ID: $SAMPLE_ID"
 
-Rscript "$PROJECT_DIR/scripts/run_infercnv_various_thresholds.R" \
+Rscript "$PROJECT_DIR/02_cna_inference/run_infercnv.R" \
   --sample-id "$SAMPLE_ID" \
   --outdir-root "$PROJECT_DIR/results"
+

@@ -10,7 +10,7 @@ suppressPackageStartupMessages({
 
 args <- commandArgs(trailingOnly = TRUE)
 if (length(args) != 4) {
-  stop("Usage: Rscript scripts/run_CARD.R <spatial_rds> <reference_rds> <sample_id> <outdir>")
+  stop("Usage: Rscript 04_spatial_deconvolution/run_card_deconvolution.R <spatial_rds> <reference_rds> <sample_id> <outdir>")
 }
 
 spatial_rds <- args[1]

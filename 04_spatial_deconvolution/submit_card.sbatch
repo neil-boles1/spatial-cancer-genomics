@@ -58,10 +58,11 @@ fi
 
 mkdir -p "$OUTDIR"
 
-Rscript "$PROJECT_DIR/scripts/run_CARD_updated.R" \
+Rscript "$PROJECT_DIR/04_spatial_deconvolution/run_card_deconvolution.R" \
   "$SPATIAL_RDS" \
   "$REF_RDS" \
   "$SAMPLE_ID" \
   "$OUTDIR"
 
 echo "CARD complete for $SAMPLE_ID"
+

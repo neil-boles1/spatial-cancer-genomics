@@ -7,7 +7,7 @@ suppressPackageStartupMessages({
 args <- commandArgs(trailingOnly = TRUE)
 
 if (length(args) != 2) {
-  stop("Usage: Rscript scripts/inspect_RDS.R <spatial_rds> <reference_rds>")
+  stop("Usage: Rscript 01_data_preparation/inspect_rds_objects.R <spatial_rds> <reference_rds>")
 }
 
 spatial_path <- trimws(args[1])

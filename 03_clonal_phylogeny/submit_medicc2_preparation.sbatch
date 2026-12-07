@@ -36,10 +36,11 @@ if [ ! -f "$OUTDIR/infercnv_subclusters.observation_groupings_${THRESH}.txt" ]; 
   exit 1
 fi
 
-Rscript "$PROJECT_DIR/scripts/run_prepare_MEDICC2.R" \
+Rscript "$PROJECT_DIR/03_clonal_phylogeny/prepare_medicc2_input.R" \
   --name "$SAMPLE_ID" \
   --genedat "$GENEDAT" \
   --threshold "$THRESH" \
   --outdir "$OUTDIR"
 
 echo "MEDICC2 prep complete for $SAMPLE_ID"
+

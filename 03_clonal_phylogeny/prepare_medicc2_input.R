@@ -26,7 +26,7 @@ args <- parser$parse_args()
 
 for(i in 1:4){
   if(is.null(args[[i]])){
-    print("One or more arguments are missing with no default. Type 'run_prepare_MEDICC2.R --help' for help and try again.")
+    print("One or more arguments are missing with no default. Type 'prepare_medicc2_input.R --help' for help and try again.")
     stop()
   }
 }
